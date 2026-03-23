@@ -470,6 +470,10 @@
         }
     }
 
+    window.addEventListener('beforeunload', () => {
+        navigator.sendBeacon('/api/shutdown');
+    });
+
 </script>
 </body>
 </html>

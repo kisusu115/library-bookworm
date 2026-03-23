@@ -169,4 +169,12 @@ public class ProcessController {
         SseEmitter.SseEventBuilder event = SseEmitter.event().name("progress").data(String.format("%.2f", progress));
         status.emitter.send(event);
     }
+
+    @PostMapping("/shutdown")
+    public void shutdown() {
+        new Thread(() -> {
+            try { Thread.sleep(300); } catch (InterruptedException ignored) {}
+            System.exit(0);
+        }).start();
+    }
 }

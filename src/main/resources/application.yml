@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: library-bookworm
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,info
+  endpoint:
+    prometheus:
+      enabled: true
