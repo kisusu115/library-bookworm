@@ -422,7 +422,15 @@
             progressBarFill.textContent = `100%`;
             statusText.textContent = '작업이 완료되었습니다!';
             downloadLink.style.display = 'block';
-            downloadBtn.href = `/api/download/${currentJobId}`;
+            downloadBtn.onclick = (e) => {
+                e.preventDefault();
+                const a = document.createElement('a');
+                a.href = `/api/download/${currentJobId}`;
+                a.download = '';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            };
             eventSource.close();
             processBtn.disabled = false;
         });
